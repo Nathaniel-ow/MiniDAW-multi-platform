@@ -1,0 +1,27 @@
+const { contextBridge, ipcRenderer, webUtils } = require('electron');
+contextBridge.exposeInMainWorld('api', {
+  openAudio: () => ipcRenderer.invoke('open-audio'),
+  readFile: (p) => ipcRenderer.invoke('read-file', p),
+  pathFor: (f) => webUtils.getPathForFile(f),
+  saveSong: (data, force, file, name) => ipcRenderer.invoke('save-song', data, force, file, name),
+  openSong: () => ipcRenderer.invoke('open-song'),
+  runAction: (o) => ipcRenderer.invoke('run-action', o),
+  apiGet: (o) => ipcRenderer.invoke('api-get', o),
+  remoteConfig: (o) => ipcRenderer.invoke('remote-config', o),
+  remoteState: (s) => ipcRenderer.send('remote-state', s),
+  onRemoteCmd: (cb) => ipcRenderer.on('remote-cmd', (e, c) => cb(c)),
+  onAskClose: (cb) => ipcRenderer.on('ask-close', cb),
+  ppStart: (o) => ipcRenderer.invoke('pp-start', o),
+  ppStop: () => ipcRenderer.invoke('pp-stop'),
+  onPPEvent: (cb) => ipcRenderer.on('pp-event', (e, d) => cb(d)),
+  onPPEnd: (cb) => ipcRenderer.on('pp-end', (e, d) => cb(d)),
+  onPPOk: (cb) => ipcRenderer.on('pp-ok', () => cb()),
+  autosave: (d) => ipcRenderer.invoke('autosave', d),
+  autosaveGet: () => ipcRenderer.invoke('autosave-get'),
+  autosaveClear: () => ipcRenderer.invoke('autosave-clear'),
+  peaksGet: (f) => ipcRenderer.invoke('peaks-get', f),
+  peaksPut: (f, d) => ipcRenderer.invoke('peaks-put', f, d),
+  ping: (h, port) => ipcRenderer.invoke('ping', h, port),
+  closeNow: () => ipcRenderer.invoke('close-now'),
+  quit: () => ipcRenderer.invoke('quit')
+});

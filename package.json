@@ -1,0 +1,19 @@
+{
+  "name": "minidaw",
+  "version": "0.1.0",
+  "description": "Prosty DAW z automatyzacją ProPresenter / FreeShow",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable",
+    "dist:portable": "electron-builder --win portable"
+  },
+  "devDependencies": { "electron": "^33.0.0", "electron-builder": "^25.0.0" },
+  "build": {
+    "appId": "local.minidaw",
+    "productName": "MiniDAW",
+    "win": { "target": ["nsis", "portable"] },
+    "portable": { "artifactName": "MiniDAW-portable-${version}.exe" },
+    "files": ["main.js", "preload.js", "index.html", "remote.js", "remote.html"]
+  }
+}
