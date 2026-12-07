@@ -1,19 +1,61 @@
 {
   "name": "minidaw",
-  "version": "0.1.0",
+  "version": "0.29.0",
   "description": "Prosty DAW z automatyzacją ProPresenter / FreeShow",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder --win nsis portable",
-    "dist:portable": "electron-builder --win portable"
+    "dist:portable": "electron-builder --win portable",
+    "dist:linux": "electron-builder --linux AppImage",
+    "release": "electron-builder --publish always"
   },
-  "devDependencies": { "electron": "^33.0.0", "electron-builder": "^25.0.0" },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "electron-updater": "^6.3.0"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
   "build": {
     "appId": "local.minidaw",
     "productName": "MiniDAW",
-    "win": { "target": ["nsis", "portable"] },
-    "portable": { "artifactName": "MiniDAW-portable-${version}.exe" },
-    "files": ["main.js", "preload.js", "index.html", "remote.js", "remote.html"]
-  }
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "portable": {
+      "artifactName": "MiniDAW-portable-${version}.exe"
+    },
+    "files": [
+      "main.js",
+      "media.js",
+      "updater.js",
+      "preload.js",
+      "index.html",
+      "remote.js",
+      "remote.html"
+    ],
+    "asarUnpack": [
+      "node_modules/ffmpeg-static/**"
+    ],
+    "publish": {
+      "provider": "github"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "AudioVideo",
+      "executableName": "minidaw"
+    }
+  },
+  "author": "MiniDAW <minidaw@localhost>"
 }
