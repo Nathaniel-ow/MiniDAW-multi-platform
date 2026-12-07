@@ -1,25 +1,13 @@
-name: release
-on:
-  push: { tags: ['v*'] }
-  workflow_dispatch:
+name: build-windows
+on: [workflow_dispatch, push]
 jobs:
-  build:
-    strategy:
-      matrix: { os: [windows-latest, ubuntu-latest] }
-    runs-on: ${{ matrix.os }}
-    permissions: { contents: write }
+  win:
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: npm install
-      - name: Wydanie (tag vX.Y.Z = wersja z package.json)
-        if: startsWith(github.ref, 'refs/tags/v')
-        run: npx electron-builder --publish always ${{ matrix.os == 'windows-latest' && '--win nsis portable' || '--linux AppImage' }}
-        env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
-      - name: Tylko build (bez publikacji)
-        if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
-        run: npx electron-builder --publish never ${{ matrix.os == 'windows-latest' && '--win nsis portable' || '--linux AppImage' }}
+      - run: npm run dist:portable
       - uses: actions/upload-artifact@v4
-        if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
-        with: { name: 'MiniDAW-${{ matrix.os }}', path: 'dist/*.exe\ndist/*.AppImage' }
+        with: { name: MiniDAW-portable, path: dist/*.exe }
