@@ -43,7 +43,8 @@
       "node_modules/ffmpeg-static/**"
     ],
     "publish": {
-      "provider": "github"
+      "provider": "github",
+      "releaseType": "release"
     },
     "nsis": {
       "oneClick": true,
