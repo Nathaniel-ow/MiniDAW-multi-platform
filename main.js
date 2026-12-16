@@ -128,6 +128,7 @@ const net = require('net');
 const remote = require('./remote');
 let mainWin = null;
 require('./media').setup(ipcMain, app, () => mainWin);
+require('./updater').setup(ipcMain, app, () => mainWin, () => { allowClose = true; });
 ipcMain.handle('ping', (e, host, port) => new Promise((res) => {
   const s = net.connect({ host, port: +port, timeout: 1500 });
   s.once('connect', () => { s.destroy(); res(true); });
